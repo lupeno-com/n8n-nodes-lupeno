@@ -118,7 +118,7 @@ const operations: INodeProperties[] = [
       {
         name: 'Get Ticket Types',
         value: 'getTiers',
-        action: 'Get an event’s ticket types',
+        action: 'Get the ticket types of an event',
         description: 'The event’s ticket types with prices and availability',
       },
       {

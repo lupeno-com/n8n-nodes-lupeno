@@ -1,9 +1,13 @@
 {
   "name": "n8n-nodes-lupeno",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Lupeno for n8n: events, orders, tickets, attendees, discount codes and check-ins, and an instant trigger on signed Lupeno webhooks.",
   "license": "MIT",
-  "author": "Eventee s.r.o. <hello@lupeno.com> (https://lupeno.com)",
+  "author": {
+    "name": "Eventee s.r.o.",
+    "email": "hello@lupeno.com",
+    "url": "https://lupeno.com"
+  },
   "homepage": "https://lupeno.com/developers/guides/n8n",
   "repository": {
     "type": "git",
@@ -44,7 +48,7 @@
   },
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.build.json && node scripts/copy-icons.mjs",
-    "lint": "eslint .",
+    "lint": "eslint . && eslint --no-inline-config -c scan.config.mjs package.json 'nodes/**/*.ts' 'credentials/**/*.ts'",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -54,10 +58,12 @@
     "n8n-workflow": "*"
   },
   "devDependencies": {
-    "@n8n/eslint-plugin-community-nodes": "0.40.1",
+    "@n8n/eslint-plugin-community-nodes": "1.7.1",
     "@types/express": "5.0.6",
     "@types/node": "24.13.3",
+    "@typescript-eslint/parser": "8.70.0",
     "eslint": "9.39.5",
+    "eslint-plugin-n8n-nodes-base": "2.0.0",
     "n8n-workflow": "2.49.3",
     "typescript": "6.0.3",
     "vitest": "5.0.5",

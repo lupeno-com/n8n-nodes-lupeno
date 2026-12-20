@@ -67,7 +67,12 @@ describe('package.json', () => {
     expect(manifest.name).toMatch(/^n8n-nodes-/u);
     expect(manifest.keywords).toContain('n8n-community-node-package');
     expect(manifest.license).toBe('MIT');
-    expect(manifest.author).toMatch(/^.+ <[^@\s]+@[^@\s]+> \(https:\/\/.+\)$/u);
+    // An object with a name: n8n's scanner asks for `author.name` (0.1.1's pre-check, 2026-12-20).
+    expect(manifest.author).toEqual({
+      name: expect.any(String),
+      email: expect.stringMatching(/^[^@\s]+@[^@\s]+$/),
+      url: expect.stringMatching(/^https:\/\//),
+    });
     // n8n Cloud and verification accept no runtime dependencies; n8n provides n8n-workflow.
     expect(manifest.dependencies ?? {}).toEqual({});
     expect(manifest.peerDependencies).toEqual({ 'n8n-workflow': '*' });
