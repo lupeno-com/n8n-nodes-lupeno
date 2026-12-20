@@ -1,0 +1,68 @@
+{
+  "name": "n8n-nodes-lupeno",
+  "version": "0.1.0",
+  "description": "Lupeno for n8n: events, orders, tickets, attendees, discount codes and check-ins, and an instant trigger on signed Lupeno webhooks.",
+  "license": "MIT",
+  "author": "Eventee s.r.o. <hello@lupeno.com> (https://lupeno.com)",
+  "homepage": "https://lupeno.com/developers/guides/n8n",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lupeno-com/n8n-nodes-lupeno.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lupeno-com/n8n-nodes-lupeno/issues"
+  },
+  "keywords": [
+    "n8n-community-node-package",
+    "lupeno",
+    "tickets",
+    "ticketing",
+    "events",
+    "webhooks"
+  ],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/LupenoApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Lupeno/Lupeno.node.js",
+      "dist/nodes/LupenoTrigger/LupenoTrigger.node.js"
+    ]
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json && node scripts/copy-icons.mjs",
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "clean": "rm -rf dist .turbo *.tsbuildinfo"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "devDependencies": {
+    "@n8n/eslint-plugin-community-nodes": "0.40.1",
+    "@types/express": "5.0.6",
+    "@types/node": "24.13.3",
+    "eslint": "9.39.5",
+    "n8n-workflow": "2.49.3",
+    "typescript": "6.0.3",
+    "vitest": "5.0.5",
+    "@eslint/js": "9.39.5",
+    "typescript-eslint": "8.69.0",
+    "vite": "8.3.8"
+  }
+}
