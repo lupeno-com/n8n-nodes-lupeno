@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-lupeno",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Lupeno for n8n: events, orders, tickets, attendees, discount codes and check-ins, and an instant trigger on signed Lupeno webhooks.",
   "license": "MIT",
   "author": "Eventee s.r.o. <hello@lupeno.com> (https://lupeno.com)",
