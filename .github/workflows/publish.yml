@@ -24,4 +24,6 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
-      - run: npm publish --access public
+      # npm stage arrived in npm 11; the runner's Node 24 may ship an older 11.
+      - run: npm install --global npm@11.19.1
+      - run: npm stage publish . --access public --provenance
